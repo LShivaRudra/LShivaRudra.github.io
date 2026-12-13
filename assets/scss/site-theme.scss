@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "Portfolio Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --site-ink: #192b44;
+  --site-muted: #56657a;
+  --site-accent: #284f83;
+  --site-accent-hover: #203d64;
+  --site-warm: #926027;
+  --site-paper: #f8f6f1;
+  --site-card: #ffffff;
+  --site-line: #dce1e8;
+  --site-soft: #edf1f7;
+  --site-button-ink: #ffffff;
+}
+body.dark {
+  --site-ink: #edf1f8;
+  --site-muted: #afbdd1;
+  --site-accent: #acc9ef;
+  --site-accent-hover: #c9ddf7;
+  --site-warm: #f0bd7d;
+  --site-paper: #0d1728;
+  --site-card: #132137;
+  --site-line: #30425c;
+  --site-soft: #1a2a43;
+  --site-button-ink: #102037;
+}
+body, body.dark { color: var(--site-ink); background: var(--site-paper); }
+h1,h2,h3,h4,h5,h6, .dark h1,.dark h2,.dark h3,.dark h4,.dark h5,.dark h6 { color: var(--site-ink); }
+body,button,input,textarea,select { font-family: "Portfolio Inter",Arial,sans-serif; }
+h1,h2,h3,h4,h5,h6 { font-family: "Portfolio Inter",Arial,sans-serif; }
+a,.dark a { color: var(--site-accent); }
+a:hover,.dark a:hover { color: var(--site-warm); }
+.article-metadata,.article-metadata a,.dark .article-metadata,.dark .article-metadata a { color: var(--site-muted); }
+.navbar { border-bottom: 1px solid var(--site-line); box-shadow: 0 2px 12px rgba(11,28,54,.04); }
+.navbar .navbar-brand { font-weight: 650; letter-spacing: -.035em; }
+.navbar .navbar-nav .nav-link { font-size: .78rem; font-weight: 500; }
+.navbar .dropdown-menu { background: var(--site-card); border-color: var(--site-line); }
+.navbar .dropdown-item,.dark .navbar .dropdown-item { color: var(--site-ink); }
+.navbar .dropdown-item:hover,.dark .navbar .dropdown-item:hover { background: var(--site-soft); color: var(--site-accent); }
+#about .intro-copy h1 { font-weight: 650; }
+#about .intro-copy h1 > span { color: var(--site-warm); }
+#about .intro-primary { background: var(--site-accent); color: var(--site-button-ink); box-shadow: none; }
+#about .intro-primary:hover { background: var(--site-accent-hover); color: var(--site-button-ink); }
+#about .intro-interests span { background: var(--site-card); }
+#about .portrait-frame {
+  padding: 9px;
+  background: #102445;
+  background-image: none;
+  border: 1px solid rgba(187,143,80,.40);
+  border-radius: 17px;
+  box-shadow: 12px 14px 0 rgba(43,72,112,.07);
+}
+.dark #about .portrait-frame { box-shadow: 12px 14px 0 rgba(216,163,91,.06); }
+#about .portrait-frame img { border-radius: 10px; }
+#about .intro-socials a:hover { color: var(--site-warm); }
+#projects .btn-group .btn.active,#projects .btn-group .btn:hover {
+  background: var(--site-accent); border-color: var(--site-accent); color: var(--site-button-ink);
+}
+#publications .pub-badge,.dark #publications .pub-badge {
+  background: var(--site-soft); border-color: var(--site-line); color: var(--site-accent);
+}
+#projects .view-showcase,#posts .view-compact,#publications .pub-card { box-shadow: none; }
+#contact .btn-primary { background: var(--site-accent); border-color: var(--site-accent); color: var(--site-button-ink); }
+#contact .btn-primary:hover { background: var(--site-accent-hover); }
+#contact .form-control,.dark #contact .form-control {
+  background: var(--site-paper); color: var(--site-ink); border-color: var(--site-line);
+}
+#contact .form-control::placeholder { color: var(--site-muted); opacity: 1; }
+.project-facts > div,.dark .project-facts > div { background: var(--site-card); border-color: var(--site-line); }
+.project-roadmap section,.dark .project-roadmap section { background: var(--site-card); border-color: var(--site-line); }
+.article-tags a,.dark .article-tags a { background: var(--site-soft); color: var(--site-accent); border: 1px solid var(--site-line); }
+.site-footer { padding-top: 30px; border-top: 1px solid var(--site-line); }
+.site-footer,.site-footer p,.dark .site-footer,.dark .site-footer p { color: var(--site-muted); }
+.site-footer a,.dark .site-footer a { color: var(--site-accent); }
+.search-header,.search-results,.dark .search-header,.dark .search-results { background: var(--site-paper); color: var(--site-ink); }
+.search-header input,.dark .search-header input { color: var(--site-ink); }
+.article-style > p,.article-style > ul,.article-style > ol { color: var(--site-ink); }
+.article-style blockquote { color: var(--site-muted); border-color: var(--site-line); }
+.article-style table { color: var(--site-ink); }
+.article-style table tr,.dark .article-style table tr { background: transparent; }
+.article-style table th,.article-style table td { border-color: var(--site-line); }
+.btn-outline-primary { color: var(--site-accent); border-color: var(--site-accent); }
+.btn-outline-primary:hover { color: var(--site-button-ink); background: var(--site-accent); border-color: var(--site-accent); }
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
+@media (max-width:767px) { #about .portrait-frame { box-shadow: 7px 8px 0 rgba(43,72,112,.07); } }
+// Bootstrap uses a stronger active color on filter buttons; keep both modes legible.
+#projects .btn-group .btn.active,
+#projects .btn-group .btn:hover {
+  background-color: var(--site-accent) !important;
+  border-color: var(--site-accent) !important;
+  color: var(--site-button-ink) !important;
+}

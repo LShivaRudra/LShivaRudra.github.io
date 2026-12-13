@@ -8,6 +8,8 @@ tags:
 # Portfolio publication date.
 date: '2026-09-27T01:00:00Z'
 draft: true
+_build:
+  list: never
 external_link: ''
 thumbnail_video: leaf-clip-poses.webm
 image:

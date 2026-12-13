@@ -3,7 +3,7 @@
 {{ $person_page := site.GetPage (printf "/authors/%s" $author) }}
 {{ if not $person_page }}{{ errorf "Author page missing: %s" $author }}{{ end }}
 {{ $person := $person_page.Params }}
-{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
+{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "avatar.jpg" }}
 
 <div class="portfolio-intro">
   <div class="intro-copy">
@@ -22,7 +22,7 @@
   <div class="intro-portrait">
     <div class="portrait-frame">
       {{ with $avatar }}
-        {{ $image := .Fill "760x840 Center webp" }}
+        {{ $image := .Fill "760x840 Bottom webp" }}
         <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="Portrait of {{ $person_page.Title }}" fetchpriority="high">
       {{ end }}
     </div>
