@@ -110,3 +110,16 @@
  .leaf-project .section-top{gap:0}
  .leaf-project .setup-reference{padding:7px}
 }
+
+/* December session media and marker references. */
+.leaf-project .films-single{grid-template-columns:1fr}
+.leaf-project .films-single video{aspect-ratio:16/9;max-height:none;width:100%}
+.leaf-project .placement-gallery-session{grid-template-columns:repeat(3,minmax(0,1fr))}
+.leaf-project .placement-gallery-session img{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#111713}
+.leaf-project .session-note{font-size:13px;color:var(--leaf-muted);margin-top:12px}
+.leaf-project .viewer-tools>div{flex-wrap:wrap}
+@media(max-width:700px){.leaf-project .placement-gallery-session{grid-template-columns:1fr}}
+
+.leaf-project .leaf-intro img{object-position:center 55%}
+
+.leaf-project .leaf-intro img{aspect-ratio:4/3;object-fit:cover;object-position:center}

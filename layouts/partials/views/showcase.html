@@ -68,7 +68,7 @@
         <video controls autoplay muted loop playsinline preload="metadata"
             aria-label="{{ $item.Title }} — video preview"
             {{ with $resource }}poster="{{ .RelPermalink }}"{{ end }}
-            style="display: block; width: 540px; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain;">
+            style="display: block; width: 540px; max-width: 100%; height: auto; aspect-ratio: {{ $item.Params.thumbnail_aspect_ratio | default "16 / 9" | safeCSS }}; object-fit: contain;">
           <source src="{{ .RelPermalink }}" type="{{ .MediaType.Type }}">
           <a href="{{ $link }}">View {{ $item.Title }}</a>
         </video>
