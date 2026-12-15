@@ -20,7 +20,7 @@ superuser: true
 role: Robotics Researcher
 
 # Short bio (displayed in user profile at end of posts)
-bio: My research interests include autonomous systems and perception. Drop me a message if you want to connect!
+bio: I’m interested in robot vision, manipulation, and physical AI. I work on robots that perceive their surroundings and interact with the real world. Get in touch to connect or collaborate!
 
 # Research experience to show in About widget
 research_experience:
@@ -33,7 +33,7 @@ research_experience:
 
 # Interests to show in About widget
 interests:
-  - Robot Vision & 3D Perception
+  - Robot Vision & Manipulation
   - Physical AI
   - Autonomous Systems
 
@@ -48,7 +48,7 @@ education:
   courses:
     - course: M.S. in Mobile Robotics
       institution: University of Bonn, Germany
-      date: October 2025 - September 2027 (Expected)
+      date: October 2025 - October 2027 (Expected)
     - course: B.E. in Electronics and Instrumentation
       institution: BITS Pilani, Hyderabad, India
       date: November 2020 - May 2024
