@@ -1,0 +1,12 @@
+{{- $image := .Page.Resources.GetMatch "team-photo.jpg" -}}
+<link rel="stylesheet" href="{{ "projects/aachen-hackathon.css" | relURL }}">
+<figure class="aachen-cover">
+  <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="The four teammates with the Unitree G1 behind the insulation workstation in Aachen.">
+  <figcaption>Construction Robotics Hackathon at RWTH Aachen · 27–29 November 2026</figcaption>
+</figure>
+<nav class="aachen-nav" aria-label="In this post">
+  <a href="#eight-demonstrations-and-a-first-policy">Demonstrations</a>
+  <a href="#g1-demo">Watch the demo</a>
+  <a href="#what-we-ran-out-of-time-for">How it went</a>
+  <a href="#back-to-the-g1-in-bonn">Next steps</a>
+</nav>
