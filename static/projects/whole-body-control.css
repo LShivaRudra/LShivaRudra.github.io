@@ -1,0 +1,193 @@
+.leaf-project.wbc-project {
+  --wbc-night: #101e28;
+  --wbc-white: #f3fcff;
+  --wbc-silver: #c4d5dd;
+  --wbc-signal: #8fe4dc;
+  --wbc-border: #42606d;
+  padding: clamp(1rem, 3.6vw, 2.5rem);
+  font-size: 1rem;
+}
+
+.leaf-project.wbc-project .wbc-intro {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .66fr);
+  gap: clamp(1.25rem, 4vw, 3.25rem);
+  padding: clamp(1.25rem, 3.4vw, 2.1rem);
+  margin-bottom: 0;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 98% 0%, #254e57 0%, transparent 64%), var(--wbc-night);
+}
+
+.leaf-project.wbc-project .wbc-intro .leaf-lead {
+  color: var(--wbc-white);
+  font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.leaf-project.wbc-project .wbc-intro p:not(.leaf-lead),
+.leaf-project.wbc-project .wbc-portrait figcaption {
+  color: var(--wbc-silver);
+}
+
+.leaf-project.wbc-project .wbc-intro p:not(.leaf-lead) {
+  font-size: 1rem;
+}
+
+.leaf-project.wbc-project .wbc-intro p:last-child {
+  margin-bottom: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--wbc-signal);
+}
+
+.leaf-project.wbc-project .wbc-portrait {
+  width: min(100%, 16rem);
+  justify-self: center;
+  padding: .375rem;
+  background: var(--wbc-night);
+  border-color: var(--wbc-border);
+}
+
+.leaf-project.wbc-project .wbc-portrait video {
+  max-height: none;
+  background: var(--wbc-night);
+}
+
+.leaf-project.wbc-project .leaf-chapters {
+  gap: .5rem;
+  margin-block: 1rem clamp(2rem, 5vw, 3.5rem);
+  padding-block: 0;
+  border: 0;
+}
+
+.leaf-project.wbc-project .leaf-chapters a {
+  padding: .55rem .85rem;
+  border: 1px solid var(--leaf-line);
+  border-radius: 2rem;
+  background: var(--leaf-card);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.leaf-project.wbc-project .leaf-section > p {
+  max-width: 70ch;
+}
+
+.leaf-project.wbc-project #figure8 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.leaf-project.wbc-project h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.leaf-project.wbc-project .wbc-stats {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--leaf-line);
+  border-radius: .875rem;
+  background: var(--leaf-line);
+}
+
+.leaf-project.wbc-project .wbc-stats > div {
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+  border: 0;
+  border-radius: 0;
+}
+
+.leaf-project.wbc-project .wbc-stats h3,
+.leaf-project.wbc-project .leaf-platforms p {
+  font-size: .875rem;
+}
+
+.leaf-project.wbc-project .wbc-stats strong {
+  font-size: clamp(1.45rem, 3.3vw, 2.25rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaf-project.wbc-project .wbc-plot {
+  padding: .6rem;
+}
+
+.leaf-project.wbc-project .wbc-plot a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.leaf-project.wbc-project .wbc-plot-note {
+  margin-top: 1.25rem;
+}
+
+.leaf-project.wbc-project .object-grid {
+  gap: .75rem;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.leaf-project.wbc-project .object-grid article {
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--leaf-line);
+  border-radius: .75rem;
+  background: var(--leaf-card);
+}
+
+.leaf-project.wbc-project .object-grid p {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.leaf-project.wbc-project .object-grid .wbc-step {
+  font-size: .875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.leaf-project.wbc-project #controller .object-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leaf-project.wbc-project #controller article {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: .25rem .75rem;
+}
+
+.leaf-project.wbc-project #controller .wbc-step {
+  margin: 0;
+}
+
+.leaf-project.wbc-project #controller article h3 {
+  margin: 0;
+}
+
+.leaf-project.wbc-project #controller article p {
+  grid-column: 2;
+}
+
+.leaf-project.wbc-project #controller article:first-child {
+  border-inline-start: .25rem solid var(--leaf-accent);
+}
+
+.leaf-project.wbc-project .leaf-supervision h2 {
+  font-size: 1rem;
+}
+
+@media (max-width: 767px) {
+  .leaf-project.wbc-project .wbc-intro,
+  .leaf-project.wbc-project .wbc-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .leaf-project.wbc-project .wbc-portrait {
+    width: min(100%, 14rem);
+  }
+  .leaf-project.wbc-project #controller article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .leaf-project.wbc-project #controller article p {
+    grid-column: auto;
+  }
+}

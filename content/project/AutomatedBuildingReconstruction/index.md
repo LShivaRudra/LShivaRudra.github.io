@@ -8,9 +8,9 @@ tags:
 # Portfolio publication date; the presentation does not specify project dates.
 date: '2026-09-27T00:00:00Z'
 external_link: ''
-thumbnail_video: lod2_transition.mp4
+thumbnail_video: vr-city-thumbnail.mp4
 image:
-  filename: video-poster.jpg
+  filename: vr-city-poster.jpg
   preview_only: true
   focal_point: Center
 links: []
@@ -30,6 +30,7 @@ url_video: ''
     <nav aria-label="Project chapters">
       <a href="#lod2">LoD2 · Roof geometry</a>
       <a href="#lod3">LoD3 · Façade openings</a>
+      <a href="#immersive">Walk-through · Browser → VR</a>
       <a href="#findings">Findings</a>
     </nav>
   </div>
@@ -123,6 +124,25 @@ The pilot covers **8 façades and 455 hand-reviewed openings**, with a match def
 The pipeline cuts openings and recesses into the wall geometry and exports CityJSON and CityGML. In the experimental photo branch, I also tested adding LiDAR-supported balconies as separate installations and projecting imagery onto the reconstructed façade.
 
 {{< project-figure src="facade-geometry-and-texture.jpg" alt="Two renders of the same Bonn building showing semantic openings and balconies at left and the textured façade at right" caption="A Bonn façade rendered with semantic geometry and with projected imagery. Windows, doors and balconies are visible in the geometry view." >}}
+
+</section>
+
+<section class="recon-chapter" aria-labelledby="immersive">
+
+<p class="recon-kicker">Interactive · Browser now, VR next</p>
+
+## Walk through the reconstructed city {#immersive}
+
+The models are meant to be explored, not just measured. We brought the reconstructed Bonn corridor into an **interactive 3D viewer that runs in the browser**. You can fly over the district and then drop down to street level.
+
+From above, the LoD2 roofs are **textured with orthophotos**, so every roof carries its real aerial imagery instead of a flat colour. At street level, the LoD3 façades show the windows and doors recovered in the previous step.
+
+{{< project-video src="vr-city-walkthrough.mp4" poster="vr-street-poster.jpg" autoplay="false" label="Browser walk-through of the reconstructed Bonn district, from an aerial flyover to street level" caption="An aerial flyover with orthophoto-textured roofs, then a walk down the street past LoD3 façades with windows and doors." >}}
+
+<div class="recon-metrics">
+  <div><strong>Now</strong><span>Runs in the browser: fly over the district and walk its streets</span></div>
+  <div><strong>Next</strong><span>Bring the same scene into VR, to walk the reconstructed city at full scale</span></div>
+</div>
 
 </section>
 

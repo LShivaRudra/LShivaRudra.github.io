@@ -675,6 +675,9 @@
 
   p { text-align: left; }
 
+  // The theme caps videos at 400px tall, which letterboxes full-width clips.
+  .building-figure video { max-height: none; }
+
   .recon-hero {
     margin: 1.25rem 0;
     padding: clamp(1rem, 4vw, 2rem);
@@ -802,3 +805,27 @@
 
 // Site palette and type, coordinated with the profile photograph.
 @import "site-theme";
+
+// Whole-body control project (content/project/WholeBodyDoorTraversal).
+// Builds on the Leaf page's layout (static/projects/leaf-in-reach/project.css).
+.leaf-project.wbc-project {
+  .wbc-intro { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr); }
+  .wbc-portrait {
+    padding: 7px; background: var(--leaf-card); border: 1px solid var(--leaf-line); border-radius: 12px;
+    video { aspect-ratio: 478 / 850; max-height: 520px; object-fit: contain; background: #111713; border-radius: 7px; }
+    figcaption { padding: 8px 7px 4px; margin: 0; }
+  }
+  .object-grid .wbc-step {
+    display: block; margin-bottom: 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--leaf-accent);
+  }
+  .wbc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0; }
+  .wbc-plot { margin-top: 24px; }
+  .wbc-plot img { background: #fff; }
+}
+@media (max-width: 767px) {
+  .leaf-project.wbc-project {
+    .wbc-intro, .wbc-stats { grid-template-columns: 1fr; }
+    .wbc-portrait { max-width: 320px; margin-inline: auto; }
+  }
+}

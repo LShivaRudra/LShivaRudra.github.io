@@ -1,0 +1,72 @@
+{{- $r := .Resources -}}
+{{- $video := $r.Get "wbc-hardware-test.mp4" -}}
+{{- $poster := $r.Get "wbc-hardware-poster.jpg" -}}
+{{- $plot := $r.Get "wbc-figure8-tracking.png" -}}
+<link rel="stylesheet" href="/projects/leaf-in-reach/project.css?v=8">
+<link rel="stylesheet" href="{{ "projects/whole-body-control.css" | relURL }}">
+<div class="leaf-project wbc-project">
+<section class="leaf-intro wbc-intro">
+  <div>
+    <p class="leaf-lead">A mobile manipulator that opens drawers and doors with one whole-body controller.</p>
+    <p>I'm working on the whole-body controller for a Neobotix MMO-700: an MPO-700 omnidirectional base with a UR5e arm. Two other students work on perception and on door traversal.</p>
+    <p>This project is ongoing. The controller already runs on the robot, and the next step is connecting it to perception and planning.</p>
+  </div>
+  <figure class="wbc-portrait">
+    <video controls muted playsinline preload="metadata" poster="{{ $poster.RelPermalink }}" aria-label="The robot drawing a vertical figure 8 with its hand, arm and base moving together"><source src="{{ $video.RelPermalink }}" type="video/mp4"></video>
+    <figcaption>The hand drawing a vertical figure 8 on the real robot, with the arm and base moving together.</figcaption>
+  </figure>
+</section>
+
+<nav class="leaf-chapters" aria-label="Project sections"><a href="#figure8">Figure-8 test</a><a href="#approach">How it works</a><a href="#controller">Whole-body controller</a><a href="#next">Next steps</a></nav>
+
+<section id="figure8" class="leaf-section">
+  <h2>Figure-8 test</h2>
+  <p>Before handles, I tested the controller on the real robot with a fixed path: the hand draws an upright figure 8 in front of the robot, keeping the orientation it starts with. Each moment's point on the 8 becomes the controller's goal, and the hand is logged against it.</p>
+  <div class="leaf-platforms wbc-stats">
+    <div><h3>Path</h3><p><strong>0.4 m</strong>upright figure 8, two laps</p></div>
+    <div><h3>Position error</h3><p><strong>20–40 mm</strong>no growth from lap to lap</p></div>
+    <div><h3>Orientation error</h3><p><strong>&lt; 0.25°</strong>over the whole run</p></div>
+  </div>
+  <figure class="saved-belief-film wbc-plot">
+    <a href="{{ $plot.RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $plot.RelPermalink }}" alt="Tracking plots for the vertical figure 8: hand path against the reference in the plane of the 8, position error and orientation error over two laps" loading="lazy" width="1760" height="495"></a>
+    <figcaption>Left: the hand (red) against the reference (dashed), in the plane of the 8. Middle and right: position and orientation error over the two laps.</figcaption>
+  </figure>
+  <p class="wbc-plot-note">The error rises and falls with the shape of the 8. Most of it comes where the 8 turns, where the hand cuts slightly inside the curve.</p>
+</section>
+
+<section id="approach" class="leaf-section">
+  <h2>How it works</h2>
+  <p>Once the hand is on a handle, the furniture constrains the motion. A drawer only slides along one line, and a door only swings around its hinge. The arm alone runs out of reach quickly, so the base has to move as well, and the two have to be controlled together.</p>
+  <div class="object-grid">
+    <article><span class="wbc-step">1 · Perception</span><h3>Where to grasp</h3><p>Finds the handle in RGB-D and gives a graspable pose and the grasping axis, along with how the object moves.</p></article>
+    <article><span class="wbc-step">2 · Planning</span><h3>How the hand moves</h3><p>Turns this into an end-effector trajectory: approach, grasp, then pull or swing.</p></article>
+    <article><span class="wbc-step">3 · Whole-body control</span><h3>Following it</h3><p>Tracks that trajectory with the arm and the base at the same time.</p></article>
+  </div>
+  <p>Drawers and doors go through the same pipeline, the same controller and the same ROS 2 launch. Only the task reference and the constraint mode change at runtime.</p>
+  <div class="leaf-platforms">
+    <div><h3>Drawer</h3><p><strong>Straight pull</strong>The hand moves along the drawer's axis.</p></div>
+    <div><h3>Door</h3><p><strong>Arc around the hinge</strong>The hand follows the door as it swings, pulling or pushing.</p></div>
+  </div>
+</section>
+
+<section id="controller" class="leaf-section">
+  <h2>Whole-body controller</h2>
+  <p>The robot has more joints than the task needs, so the controller has to decide how to use the extra freedom. I use hierarchical null-space projection, where each objective acts only in the space left over by the ones above it:</p>
+  <div class="object-grid">
+    <article><span class="wbc-step">Priority 1</span><h3>6D end-effector tracking</h3><p>Always comes first, because it keeps the grasp on the handle.</p></article>
+    <article><span class="wbc-step">Priority 2</span><h3>Base heading</h3><p>Keeps the base facing a useful direction while the hand moves.</p></article>
+    <article><span class="wbc-step">Priority 3</span><h3>Posture and manipulability</h3><p>Uses what is left to keep the arm away from awkward configurations.</p></article>
+  </div>
+  <p>Damped pseudoinverses keep the commands well-behaved near singularities. Joint and base velocities are limited, and the controller favours small base motions, so the arm does most of the work and the base moves when reach requires it.</p>
+</section>
+
+<section id="next" class="leaf-section">
+  <h2>Next steps</h2>
+  <p>Connect the controller to the perception and planning modules, then open drawers, cabinet doors and room doors on the robot.</p>
+</section>
+
+<section class="leaf-section leaf-supervision">
+  <h2>Supervision</h2>
+  <p>This project is supervised by <a href="https://www.hrl.uni-bonn.de/people/menon" target="_blank" rel="noopener">Rohit Menon</a> and <a href="https://www.hrl.uni-bonn.de/people/khorshidi" target="_blank" rel="noopener">Shahram Khorshidi</a> at the Humanoid Robots Lab, University of Bonn.</p>
+</section>
+</div>
